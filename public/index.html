@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta http-equiv="Last-Modified" content="0">
+    <meta http-equiv="If-Modified-Since" content="0">
+    <title>IFT Performance Tracker - V26 - AGGRESSIVE DEBUG</title>
+    <meta name="description" content="Professional trading journal and performance tracker for funded traders">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1F2937">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    
+    <!-- Custom Radio Button Styles -->
+    <link rel="stylesheet" href="/css/radio-styles.css">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- External Dependencies -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200 flex">
+    <!-- Sidebar -->
+    <aside class="w-20 bg-gray-800 border-r border-gray-700 p-4 flex flex-col items-center space-y-8">
+        <div class="text-blue-500 font-bold text-2xl">IFT</div>
+        <nav class="flex flex-col items-center space-y-6">
+            <a href="#" onclick="showPage('dashboard')" class="sidebar-icon p-2 rounded-lg bg-gray-700" title="Dashboard">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+            </a>
+            <a href="#" onclick="showPage('trade-log')" class="sidebar-icon p-2 rounded-lg hover:bg-gray-700" title="Trade Log">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+            </a>
+            <a href="#" onclick="showPage('analytics')" class="sidebar-icon p-2 rounded-lg hover:bg-gray-700" title="Analytics">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+                </svg>
+            </a>
+            <a href="#" onclick="showPage('settings')" class="sidebar-icon p-2 rounded-lg hover:bg-gray-700" title="Settings">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-1 p-6 lg:p-8 overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="text-center">
+                <div class="loader mx-auto mb-4"></div>
+                <h2 class="text-xl font-bold text-white mb-2">🔥 Loading IFT Tracker</h2>
+                <p class="text-gray-400">Initializing your trading analytics platform...</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal for Journaling -->
+    <div id="journalModal" class="modal-backdrop hidden">
+        <div id="modal-content-area" class="modal-content"></div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 bg-green-500 text-white py-2 px-4 rounded-lg shadow-lg"></div>
+
+    <!-- App Scripts - Load as single module -->
+    <script type="module">
+        // Import and initialize the full app
+        const timestamp = Date.now() + Math.random();
+        console.log('🔄 Loading full app with cache bust:', timestamp);
+        import(`./js/app-fixed.js?v=${timestamp}&bust=${Math.random()}&force=20250114160000`).then(module => {
+            console.log('✅ Full app module loaded successfully with cache bust:', timestamp);
+        }).catch(error => {
+            console.error('❌ Failed to load app:', error);
+            document.getElementById('main-content').innerHTML = `
+                <div class="flex items-center justify-center min-h-screen">
+                    <div class="text-center max-w-md">
+                        <div class="text-6xl mb-4">⚠️</div>
+                        <h2 class="text-2xl font-bold text-white mb-4">Loading Error</h2>
+                        <p class="text-gray-400 mb-6">Failed to load the application. Please refresh the page.</p>
+                        <button onclick="location.reload()" class="btn-primary">🔄 Refresh</button>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

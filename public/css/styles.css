@@ -1,0 +1,681 @@
+/* Custom Styles for IFT Tracker */
+body { 
+    font-family: 'Inter', sans-serif; 
+}
+
+.sidebar-icon { 
+    transition: all 0.2s ease-in-out; 
+}
+
+.sidebar-icon:hover { 
+    transform: scale(1.1); 
+}
+
+.card { 
+    background-color: #1F2937; 
+    border: 1px solid #374151; 
+    border-radius: 0.75rem; 
+    padding: 1.5rem; 
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); 
+}
+
+.progress-bar-bg { 
+    background-color: #374151; 
+}
+
+.progress-bar-fill { 
+    background-color: #10B981; 
+}
+
+.progress-bar-danger { 
+    background-color: #EF4444; 
+}
+
+.table-header { 
+    background-color: #374151; 
+}
+
+.table-row-hover:hover { 
+    background-color: #374151; 
+}
+
+.tag { 
+    display: inline-block; 
+    padding: 0.25rem 0.75rem; 
+    border-radius: 9999px; 
+    font-size: 0.75rem; 
+    font-weight: 500; 
+}
+
+.tag-green { 
+    background-color: #059669; 
+    color: white; 
+} 
+
+.tag-red { 
+    background-color: #DC2626; 
+    color: white; 
+} 
+
+.tag-blue { 
+    background-color: #2563EB; 
+    color: white; 
+} 
+
+.tag-yellow { 
+    background-color: #D97706; 
+    color: white; 
+} 
+
+.tag-purple { 
+    background-color: #7C3AED; 
+    color: white; 
+}
+
+.insight-card { 
+    background-color: #111827; 
+    border-left: 4px solid #F59E0B; 
+    padding: 1rem; 
+    border-radius: 0.5rem; 
+}
+
+.modal-backdrop { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 50; 
+}
+
+.modal-content { 
+    background-color: #1F2937; 
+    border: 1px solid #374151; 
+    border-radius: 0.75rem; 
+    padding: 0; 
+    width: 90%; 
+    max-width: 800px; 
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); 
+}
+
+.form-select, .form-input, .form-textarea { 
+    background-color: #374151; 
+    border: 1px solid #4B5563; 
+    color: #D1D5DB; 
+    border-radius: 0.5rem; 
+    padding: 0.5rem 0.75rem; 
+    width: 100%; 
+}
+
+.form-label { 
+    font-weight: 600; 
+    color: #9CA3AF; 
+    margin-bottom: 0.5rem; 
+    display: block; 
+}
+
+.trade-item { 
+    background-color: #374151; 
+    border-radius: 0.5rem; 
+    padding: 1rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border: 1px solid #4B5563; 
+}
+
+.trade-item.completed { 
+    border-left: 4px solid #10B981; 
+}
+
+.btn-primary { 
+    background-color: #2563EB; 
+    color: white; 
+    font-weight: 600; 
+    padding: 0.75rem 1.5rem; 
+    border-radius: 0.5rem; 
+    transition: background-color 0.2s; 
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover { 
+    background-color: #1D4ED8; 
+}
+
+.btn-secondary { 
+    background-color: #4B5563; 
+    color: white; 
+    font-weight: 600; 
+    padding: 0.5rem 1rem; 
+    border-radius: 0.5rem; 
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secondary:hover { 
+    background-color: #6B7280; 
+}
+
+.loader { 
+    border: 4px solid #f3f3f3; 
+    border-radius: 50%; 
+    border-top: 4px solid #3498db; 
+    width: 40px; 
+    height: 40px; 
+    animation: spin 2s linear infinite; 
+}
+
+@keyframes spin { 
+    0% { transform: rotate(0deg); } 
+    100% { transform: rotate(360deg); } 
+}
+
+.accordion-header { 
+    cursor: pointer; 
+    transition: background-color 0.2s ease-in-out; 
+}
+
+.accordion-header:hover { 
+    background-color: #374151; 
+}
+
+.accordion-content { 
+    max-height: 0; 
+    overflow: hidden; 
+    transition: max-height 0.3s ease-in-out; 
+}
+
+.accordion-content.open { 
+    max-height: 1000px; 
+}
+
+.chevron { 
+    transition: transform 0.3s ease-in-out; 
+}
+
+.open .chevron { 
+    transform: rotate(90deg); 
+}
+
+.tab-button.active { 
+    color: #3B82F6; 
+    border-bottom-color: #3B82F6; 
+}
+
+/* PWA and Mobile Optimizations */
+@media (max-width: 768px) {
+    .sidebar-icon {
+        padding: 0.5rem;
+    }
+    
+    .card {
+        padding: 1rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 1rem;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #374151 25%, #4B5563 50%, #374151 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Chart Containers */
+.chart-container {
+    position: relative;
+    height: 400px;
+    margin: 1rem 0;
+}
+
+/* Responsive Grid */
+.responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1F2937;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4B5563;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6B7280;
+}
+
+/* Full-page journaling styles */
+.h-screen-minus-header {
+    height: calc(100vh - 80px);
+}
+
+.bg-gray-750 {
+    background-color: #374151;
+}
+
+.trade-item {
+    transition: all 0.2s ease;
+}
+
+.trade-item:hover {
+    transform: translateX(2px);
+}
+
+.trade-item.ring-2 {
+    background-color: #1f2937;
+    border-left-color: #3b82f6 !important;
+}
+
+/* Enhanced form inputs for full-page */
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #374151;
+    border: 1px solid #4B5563;
+    border-radius: 8px;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.form-input::placeholder {
+    color: #9CA3AF;
+}
+
+.form-input:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: #3B82F6;
+    border-color: transparent;
+    background-color: #1F2937;
+}
+
+/* Sidebar scrollbar */
+#trade-navigation::-webkit-scrollbar {
+    width: 6px;
+}
+
+#trade-navigation::-webkit-scrollbar-track {
+    background: #374151;
+    border-radius: 3px;
+}
+
+#trade-navigation::-webkit-scrollbar-thumb {
+    background: #6b7280;
+    border-radius: 3px;
+}
+
+#trade-navigation::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .w-80 {
+        width: 100%;
+        max-width: 320px;
+    }
+    
+    .h-screen-minus-header {
+        height: calc(100vh - 60px);
+    }
+}
+
+/* Checklist Button Styles */
+.size-btn, .strength-btn, .event-btn, .stop-btn {
+    padding: 8px 16px;
+    border: 2px solid #4B5563;
+    border-radius: 8px;
+    background-color: #374151;
+    color: #D1D5DB;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.size-btn:hover, .strength-btn:hover, .event-btn:hover, .stop-btn:hover {
+    border-color: #6B7280;
+    background-color: #4B5563;
+}
+
+.size-btn.active, .strength-btn.active, .event-btn.active, .stop-btn.active {
+    border-color: #3B82F6;
+    background-color: #1E40AF;
+    color: white;
+}
+
+.size-btn {
+    min-width: 60px;
+    text-align: center;
+}
+
+.strength-btn {
+    font-size: 14px;
+    padding: 10px 12px;
+}
+
+.event-btn, .stop-btn {
+    flex: 1;
+    text-align: center;
+}
+
+/* Calendar Bottom Container - Dynamic Full Width Cells */
+.calendar-bottom-container {
+    max-width: 100%;
+}
+
+.calendar-bottom-container .calendar-day {
+    min-height: 70px; /* Good height for readability */
+    width: 100%; /* Fill available space */
+}
+
+.calendar-bottom-container .bg-gradient-to-r {
+    padding: 1rem; /* Smaller padding for header */
+}
+
+.calendar-bottom-container h2 {
+    font-size: 1.5rem; /* Smaller header text */
+}
+
+.calendar-bottom-container .grid {
+    gap: 0.5rem; /* Better spacing between cells */
+    width: 100%; /* Full width grid */
+}
+
+.calendar-bottom-container .grid-cols-7 > div {
+    flex: 1; /* Each cell takes equal space */
+    min-width: 0; /* Allow shrinking */
+}
+
+.calendar-bottom-container .pnl-amount {
+    font-size: 0.75rem; /* Readable P&L text */
+}
+
+.calendar-bottom-container .trade-count {
+    font-size: 0.6rem; /* Readable trade count */
+}
+
+/* Ensure day headers also fill width */
+.calendar-bottom-container .grid-cols-7 {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* Equal width columns */
+    width: 100%;
+}
+
+/* Mobile responsiveness for bottom calendar */
+@media (max-width: 768px) {
+    .calendar-bottom-container .calendar-day {
+        min-height: 60px; /* Smaller on mobile but still readable */
+    }
+    
+    .calendar-bottom-container .bg-gradient-to-r {
+        padding: 0.75rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .calendar-bottom-container .flex.items-center.space-x-4 {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .calendar-bottom-container .flex.items-center.space-x-6 {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .calendar-bottom-container .grid {
+        gap: 0.25rem; /* Tighter on mobile */
+    }
+}
+
+/* Larger screens - make cells even more spacious */
+@media (min-width: 1024px) {
+    .calendar-bottom-container .calendar-day {
+        min-height: 80px; /* More spacious on large screens */
+    }
+    
+    .calendar-bottom-container .pnl-amount {
+        font-size: 0.875rem; /* Larger text on big screens */
+    }
+    
+    .calendar-bottom-container .trade-count {
+        font-size: 0.65rem;
+    }
+}
+
+.unjournaled-day {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border: 2px solid #fb923c;
+}
+
+/* ===== BEAUTIFUL CALENDAR STYLES ===== */
+/* Custom Calendar Styles */
+.calendar-day {
+    min-height: 80px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.calendar-day:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.profit-day {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: 2px solid #34d399;
+}
+
+.loss-day {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: 2px solid #f87171;
+}
+
+.breakeven-day {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    border: 2px solid #9ca3af;
+}
+
+.no-trade-day {
+    background: linear-gradient(135deg, #374151, #1f2937);
+    border: 2px solid #4b5563;
+}
+
+.weekend-day {
+    background: linear-gradient(135deg, #1f2937, #111827);
+    border: 2px solid #374151;
+    opacity: 0.6;
+}
+
+.today-day {
+    box-shadow: 0 0 0 3px #3b82f6, 0 0 20px rgba(59, 130, 246, 0.4);
+    animation: pulse-blue 2s infinite;
+}
+
+@keyframes pulse-blue {
+    0%, 100% { box-shadow: 0 0 0 3px #3b82f6, 0 0 20px rgba(59, 130, 246, 0.4); }
+    50% { box-shadow: 0 0 0 6px #3b82f6, 0 0 30px rgba(59, 130, 246, 0.6); }
+}
+
+.trade-indicator {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.profit-indicator { 
+    background: #10b981; 
+    box-shadow: 0 0 8px #10b981; 
+}
+
+.loss-indicator { 
+    background: #ef4444; 
+    box-shadow: 0 0 8px #ef4444; 
+}
+
+.breakeven-indicator { 
+    background: #6b7280; 
+    box-shadow: 0 0 8px #6b7280; 
+}
+
+.pnl-amount {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.trade-count {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 0.6rem;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1px 4px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+}
+
+.calendar-header {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+.stats-card {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+}
+
+/* Calendar responsive adjustments */
+@media (max-width: 768px) {
+    .calendar-day {
+        min-height: 60px;
+    }
+    
+    .pnl-amount {
+        font-size: 0.65rem;
+    }
+    
+    .trade-count {
+        font-size: 0.55rem;
+    }
+}
+
+/* ===== END BEAUTIFUL CALENDAR STYLES ===== */
+/* Custom Radio Button Styling */
+.radio-option {
+    display: block;
+}
+
+.radio-input {
+    display: none;
+}
+
+.radio-display {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.radio-display:hover {
+    background-color: #4b5563 !important;
+    border-color: #6b7280 !important;
+}
+
+.radio-input:checked + .radio-display {
+    background-color: #2563eb !important;
+    border-color: #60a5fa !important;
+    color: white !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39) !important;
+    transform: scale(1.05) !important;
+}
+
+.radio-input:not(:checked) + .radio-display {
+    background-color: #4b5563;
+    border-color: #6b7280;
+    color: #d1d5db;
+    font-weight: inherit;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Section complete styling */
+.section-complete {
+    background: linear-gradient(135deg, #10b981, #047857);
+}
+
+/* Progress ring animation */
+.progress-ring {
+    transition: stroke-dasharray 0.5s ease;
+}
+
+/* Legacy option-item styles (keeping for backward compatibility) */
+.option-item {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.option-item:hover {
+    background-color: #374151;
+}
+
+.option-item.selected {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-weight: 600;
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFT Tracker - Diagnostic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200 p-8">
+    <h1 class="text-3xl font-bold text-white mb-4">🔍 Step-by-Step Diagnostic</h1>
+    <div id="steps" class="space-y-2"></div>
+
+    <script type="module">
+        const steps = document.getElementById('steps');
+        let stepCount = 0;
+        
+        function log(message, type = 'info') {
+            stepCount++;
+            const colors = {
+                info: 'text-blue-400',
+                success: 'text-green-400',
+                error: 'text-red-400',
+                warning: 'text-yellow-400'
+            };
+            steps.innerHTML += `<p class="${colors[type]}">[${stepCount}] ${message}</p>`;
+            console.log(`[${stepCount}] ${message}`);
+        }
+
+        try {
+            log('🚀 Starting step-by-step diagnostic...');
+            
+            // Step 1: Import config
+            log('📦 Importing config...');
+            const configModule = await import('./js/config.js');
+            log('✅ Config imported successfully');
+            
+            // Step 2: Import Firebase service
+            log('🔥 Importing Firebase service...');
+            const firebaseModule = await import('./js/firebase-service.js');
+            log('✅ Firebase service imported');
+            
+            // Step 3: Import data processor
+            log('📊 Importing data processor...');
+            const dataModule = await import('./js/data-processor.js');
+            log('✅ Data processor imported');
+            
+            // Step 4: Import UI components
+            log('🎨 Importing UI components...');
+            const uiModule = await import('./js/ui-components.js');
+            log('✅ UI components imported');
+            
+            // Step 5: Try to import app.js
+            log('📱 Importing main app module...');
+            const appModule = await import('./js/app.js');
+            log('✅ App module imported successfully');
+            
+            // Step 6: Check if initializeApp exists
+            if (appModule.initializeApp) {
+                log('✅ initializeApp function found');
+                
+                // Step 7: Try to call initializeApp
+                log('🚀 Calling initializeApp...');
+                await appModule.initializeApp();
+                log('✅ App initialized successfully!');
+                
+            } else {
+                log('❌ initializeApp function not found in app module', 'error');
+                log('Available exports: ' + Object.keys(appModule).join(', '), 'warning');
+            }
+            
+            log('🎉 All steps completed successfully!', 'success');
+            
+        } catch (error) {
+            log(`❌ Error at step ${stepCount}: ${error.message}`, 'error');
+            log(`Stack trace: ${error.stack}`, 'error');
+            
+            // Try to get more details about the error
+            if (error.name) log(`Error name: ${error.name}`, 'error');
+            if (error.fileName) log(`Error file: ${error.fileName}`, 'error');
+            if (error.lineNumber) log(`Error line: ${error.lineNumber}`, 'error');
+        }
+    </script>
+</body>
+</html>

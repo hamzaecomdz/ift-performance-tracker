@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug IFT Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white p-8">
+    <h1 class="text-2xl font-bold mb-4">🔍 Debug IFT Tracker</h1>
+    <div id="debug-output" class="space-y-2"></div>
+
+    <script type="module">
+        const debugOutput = document.getElementById('debug-output');
+        
+        function log(message, type = 'info') {
+            const colors = {
+                info: 'text-blue-400',
+                success: 'text-green-400',
+                error: 'text-red-400',
+                warning: 'text-yellow-400'
+            };
+            
+            debugOutput.innerHTML += `<p class="${colors[type]}">[${new Date().toLocaleTimeString()}] ${message}</p>`;
+            console.log(message);
+        }
+
+        try {
+            log('🔄 Starting debug process...', 'info');
+            
+            // Test 1: Import config
+            log('📦 Testing config import...', 'info');
+            const { firebaseConfig, defaultConfigs } = await import('./js/config.js');
+            log('✅ Config imported successfully', 'success');
+            log(`Default starting capital: $${defaultConfigs.challengeConfig.startingCapital}`, 'info');
+            
+            // Test 2: Import Firebase service
+            log('🔥 Testing Firebase service import...', 'info');
+            const { firebaseService } = await import('./js/firebase-service.js');
+            log('✅ Firebase service imported successfully', 'success');
+            
+            // Test 3: Initialize Firebase
+            log('🚀 Testing Firebase initialization...', 'info');
+            await firebaseService.initialize();
+            log('✅ Firebase initialized successfully', 'success');
+            log(`User ID: ${firebaseService.userId}`, 'info');
+            
+            // Test 4: Load user settings
+            log('⚙️ Testing user settings load...', 'info');
+            const settings = await firebaseService.loadUserSettings();
+            log('✅ User settings loaded successfully', 'success');
+            log(`Starting capital: $${settings.challengeConfig.startingCapital}`, 'info');
+            
+            // Test 5: Import data processor
+            log('📊 Testing data processor import...', 'info');
+            const { dataProcessor } = await import('./js/data-processor.js');
+            log('✅ Data processor imported successfully', 'success');
+            
+            // Test 6: Test analytics with empty data
+            log('🧮 Testing analytics calculation...', 'info');
+            const analytics = dataProcessor.calculateAnalytics([], settings.challengeConfig.startingCapital);
+            log('✅ Analytics calculated successfully', 'success');
+            log(`Current capital: $${analytics.currentCapital}`, 'info');
+            
+            // Test 7: Import UI components
+            log('🎨 Testing UI components import...', 'info');
+            const { uiComponents } = await import('./js/ui-components.js');
+            log('✅ UI components imported successfully', 'success');
+            
+            log('🎉 All tests passed! The issue might be elsewhere.', 'success');
+            
+        } catch (error) {
+            log(`❌ Error: ${error.message}`, 'error');
+            log(`Stack: ${error.stack}`, 'error');
+        }
+    </script>
+</body>
+</html>

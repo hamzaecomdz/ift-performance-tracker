@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFT Tracker - Diagnostic Test</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #1f2937; 
+            color: white; 
+            padding: 20px; 
+            line-height: 1.6;
+        }
+        .test-result { 
+            margin: 10px 0; 
+            padding: 10px; 
+            border-radius: 5px; 
+        }
+        .success { background: #065f46; }
+        .error { background: #7f1d1d; }
+        .info { background: #1e3a8a; }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #374151;
+            border-radius: 10px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .back-link:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔧 IFT Tracker - Diagnostic Test</h1>
+        <p>This page helps diagnose loading issues with the IFT Performance Tracker</p>
+        <a href="/" class="back-link">← Back to Main App</a>
+    </div>
+    
+    <div id="results"></div>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function addResult(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.innerHTML = message;
+            results.appendChild(div);
+        }
+        
+        // Test 1: Basic JavaScript
+        addResult('✅ Basic JavaScript is working', 'success');
+        
+        // Test 2: Current timestamp
+        addResult(`🕒 Current time: ${new Date().toISOString()}`, 'info');
+        
+        // Test 3: Browser info
+        addResult(`🌐 Browser: ${navigator.userAgent}`, 'info');
+        
+        // Test 4: Module import test
+        addResult('🔄 Testing module imports...', 'info');
+        
+        Promise.all([
+            import('./js/config.js').then(() => '✅ config.js loaded').catch(e => `❌ config.js failed: ${e.message}`),
+            import('./js/firebase-service.js').then(() => '✅ firebase-service.js loaded').catch(e => `❌ firebase-service.js failed: ${e.message}`),
+            import('./js/data-processor.js').then(() => '✅ data-processor.js loaded').catch(e => `❌ data-processor.js failed: ${e.message}`),
+            import('./js/ui-components.js').then(() => '✅ ui-components.js loaded').catch(e => `❌ ui-components.js failed: ${e.message}`),
+            import('./js/app.js').then(() => '✅ app.js loaded').catch(e => `❌ app.js failed: ${e.message}`)
+        ]).then(results => {
+            results.forEach(result => {
+                const isSuccess = result.startsWith('✅');
+                addResult(result, isSuccess ? 'success' : 'error');
+            });
+            
+            // Summary
+            const successCount = results.filter(r => r.startsWith('✅')).length;
+            const totalCount = results.length;
+            
+            if (successCount === totalCount) {
+                addResult(`🎉 All modules loaded successfully! (${successCount}/${totalCount})`, 'success');
+                addResult('✅ If you see this, the main app should work fine.', 'success');
+            } else {
+                addResult(`⚠️ ${totalCount - successCount} modules failed to load`, 'error');
+                addResult('❌ The main app may have issues loading.', 'error');
+            }
+        });
+        
+        // Test 5: Network connectivity test
+        addResult('🌐 Testing network connectivity...', 'info');
+        
+        fetch('./js/app.js')
+            .then(response => {
+                if (response.ok) {
+                    addResult('✅ Network fetch of app.js successful', 'success');
+                    return response.text();
+                } else {
+                    addResult(`❌ Network fetch failed: ${response.status} ${response.statusText}`, 'error');
+                }
+            })
+            .then(text => {
+                if (text && text.length > 0) {
+                    addResult(`✅ app.js content loaded (${text.length} characters)`, 'success');
+                    if (text.startsWith('<')) {
+                        addResult('❌ app.js returns HTML instead of JavaScript (404 error)', 'error');
+                    } else if (text.includes('class IFTTracker')) {
+                        addResult('✅ app.js contains expected IFTTracker class', 'success');
+                    }
+                } else {
+                    addResult('❌ app.js content is empty', 'error');
+                }
+            })
+            .catch(error => {
+                addResult(`❌ Network error: ${error.message}`, 'error');
+            });
+            
+        // Test 6: Firebase config test
+        setTimeout(() => {
+            import('./js/config.js').then(module => {
+                if (module.firebaseConfig) {
+                    addResult('✅ Firebase config found', 'success');
+                    addResult(`🔧 Project ID: ${module.firebaseConfig.projectId}`, 'info');
+                } else {
+                    addResult('❌ Firebase config missing', 'error');
+                }
+            }).catch(e => {
+                addResult(`❌ Could not test Firebase config: ${e.message}`, 'error');
+            });
+        }, 1000);
+        
+        // Test 7: Console errors listener
+        window.addEventListener('error', (e) => {
+            addResult(`❌ JavaScript Error: ${e.message} at ${e.filename}:${e.lineno}`, 'error');
+        });
+        
+        // Test 8: Local storage test
+        try {
+            localStorage.setItem('test', 'value');
+            localStorage.removeItem('test');
+            addResult('✅ Local storage is working', 'success');
+        } catch (e) {
+            addResult(`❌ Local storage error: ${e.message}`, 'error');
+        }
+        
+        addResult('🔍 Diagnostic tests completed!', 'info');
+        addResult('📝 If you see any errors above, please share them for troubleshooting.', 'info');
+    </script>
+</body>
+</html>

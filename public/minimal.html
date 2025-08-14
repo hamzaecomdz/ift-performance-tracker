@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFT Tracker - Minimal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-200">
+    <div class="p-8">
+        <h1 class="text-3xl font-bold text-white mb-4">🔥 IFT Tracker - Minimal Version</h1>
+        <div id="status" class="space-y-2"></div>
+        <div id="dashboard" class="mt-8 hidden">
+            <div class="card">
+                <h2 class="text-xl font-bold text-white mb-4">Dashboard</h2>
+                <p class="text-gray-400">Basic dashboard loaded successfully!</p>
+                <button id="uploadBtn" class="btn-primary mt-4">Test Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const status = document.getElementById('status');
+        const dashboard = document.getElementById('dashboard');
+        
+        function log(message, type = 'info') {
+            const colors = {
+                info: 'text-blue-400',
+                success: 'text-green-400',
+                error: 'text-red-400'
+            };
+            status.innerHTML += `<p class="${colors[type]}">${message}</p>`;
+            console.log(message);
+        }
+
+        try {
+            log('🚀 Starting minimal IFT Tracker...');
+            
+            // Test Firebase config
+            log('📦 Loading Firebase config...');
+            const { firebaseConfig } = await import('./js/config.js');
+            log('✅ Config loaded');
+            
+            // Test Firebase initialization
+            log('🔥 Initializing Firebase...');
+            const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+            const { getAuth, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+            const { getFirestore } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+            
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+            
+            log('🔐 Signing in...');
+            await signInAnonymously(auth);
+            log(`✅ Signed in as: ${auth.currentUser.uid}`);
+            
+            log('🎉 All systems working!');
+            dashboard.classList.remove('hidden');
+            
+            // Test upload button
+            document.getElementById('uploadBtn').addEventListener('click', () => {
+                log('📁 Upload button clicked - functionality works!', 'success');
+            });
+            
+        } catch (error) {
+            log(`❌ Error: ${error.message}`, 'error');
+            log(`Stack: ${error.stack}`, 'error');
+        }
+    </script>
+</body>
+</html>

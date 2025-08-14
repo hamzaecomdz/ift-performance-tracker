@@ -1,0 +1,45 @@
+{
+  "name": "ift-performance-tracker",
+  "version": "8.0.0",
+  "description": "Professional trading journal and performance tracker for funded traders",
+  "main": "public/index.html",
+  "scripts": {
+    "dev": "firebase serve --only hosting",
+    "build": "echo 'No build step required for vanilla JS'",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:firestore": "firebase deploy --only firestore",
+    "logs": "firebase functions:log",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linting configured'",
+    "start": "firebase serve"
+  },
+  "keywords": [
+    "trading",
+    "journal",
+    "performance",
+    "analytics",
+    "firebase",
+    "pwa",
+    "funded-trading"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "firebase-tools": "^13.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ift-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/ift-tracker/issues"
+  },
+  "homepage": "https://ift-tracker.firebaseapp.com",
+  "dependencies": {
+    "@firebasegen/default-connector": "file:dataconnect-generated/js/default-connector"
+  }
+}
